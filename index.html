@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رادار الفيروسات — مرصد انتشار الفيروسات عالمياً</title>
+<meta name="description" content="رادار الفيروسات: صفحة تفاعلية وتطبيق ويب تقدمي يعرض خريطة العالم ومحاكاة لانتقال الفيروسات المعدية، مع تصنيفها حسب الخطورة ومعدل العدوى والأعراض ومناطق الانتشار، استناداً إلى منشورات منظمة الصحة العالمية والمركز الأوروبي للوقاية من الأمراض ومكافحتها.">
+<meta name="theme-color" content="#060b16">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="رادار الفيروسات">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/cairo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 48 48">
+        <defs>
+          <radialGradient id="lgBody" cx="35%" cy="30%" r="80%">
+            <stop offset="0" stop-color="#ffb08a"/><stop offset=".5" stop-color="#f8605c"/><stop offset="1" stop-color="#b3143f"/>
+          </radialGradient>
+        </defs>
+        <circle cx="24" cy="24" r="21" fill="none" stroke="rgba(94,234,212,.4)" stroke-width="1.5" stroke-dasharray="3 5"/>
+        <g stroke="#ff9a4d" stroke-width="3" stroke-linecap="round">
+          <path d="M24 6v6M24 36v6M6 24h6M36 24h6M11.3 11.3l4.2 4.2M32.5 32.5l4.2 4.2M36.7 11.3l-4.2 4.2M15.5 32.5l-4.2 4.2"/>
+        </g>
+        <g fill="#ffb020">
+          <circle cx="24" cy="5.5" r="2.6"/><circle cx="24" cy="42.5" r="2.6"/><circle cx="5.5" cy="24" r="2.6"/><circle cx="42.5" cy="24" r="2.6"/>
+          <circle cx="10.9" cy="10.9" r="2.6"/><circle cx="37.1" cy="37.1" r="2.6"/><circle cx="37.1" cy="10.9" r="2.6"/><circle cx="10.9" cy="37.1" r="2.6"/>
+        </g>
+        <circle cx="24" cy="24" r="10.5" fill="url(#lgBody)"/>
+        <ellipse cx="20.5" cy="19.5" rx="3.4" ry="2" fill="rgba(255,255,255,.4)" transform="rotate(-30 20.5 19.5)"/>
+      </svg>
+    </span>
+    <div class="brand-text">
+      <h1 data-i18n="appName">رادار الفيروسات</h1>
+      <p data-i18n="tagline">مرصد تفاعلي لانتشار الفيروسات المعدية عبر العالم</p>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <button id="langBtn" class="lang-btn" type="button" data-i18n-aria="langAria" title="FR / ع">
+      <span class="lang-opt" data-lang="fr">FR</span>
+      <span class="lang-opt" data-lang="ar">ع</span>
+    </button>
+    <button id="refreshBtn" class="icon-btn" type="button" data-i18n-aria="refreshAria">
+      <svg class="ic-refresh" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.9 3"/><path d="M20 20v-4h-4"/></svg>
+      <span class="btn-label" data-i18n="refresh">تحديث البيانات</span>
+    </button>
+    <button id="shareBtn" class="icon-btn" type="button" data-i18n-aria="share">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
+      <span class="btn-label" data-i18n="share">مشاركة</span>
+    </button>
+    <button id="installBtn" class="icon-btn" type="button" data-i18n-aria="install">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M8 11l4 4 4-4"/><path d="M5 20h14"/></svg>
+      <span class="btn-label" data-i18n="install">تثبيت</span>
+    </button>
+    <button id="infoBtn" class="icon-btn" type="button" data-i18n-aria="info">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
+      <span class="btn-label" data-i18n="info">عن التطبيق</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="mob-strip" id="virusStrip" role="tablist" data-i18n-aria="virusListAria"></div>
+
+  <section class="map-wrap panel" id="mapWrap" aria-label="خريطة العالم التفاعلية">
+    <canvas id="mapCanvas" tabindex="0" role="img" data-i18n-aria="mapAria"></canvas>
+
+    <div class="map-legend" id="mapLegend"></div>
+
+    <div class="map-zoom">
+      <button id="zoomIn" type="button" data-i18n-aria="zoomIn" aria-label="تكبير">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <button id="zoomOut" type="button" data-i18n-aria="zoomOut" aria-label="تصغير">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
+      </button>
+      <button id="zoomReset" type="button" data-i18n-aria="zoomReset" aria-label="إعادة ضبط العرض">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+      </button>
+    </div>
+
+    <div class="sim-bar" role="group" data-i18n-aria="simAria">
+      <button id="simPlay" class="sim-play" type="button" data-i18n-aria="simPause" aria-label="إيقاف مؤقت">
+        <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="3.6" height="14" rx="1"/><rect x="13.4" y="5" width="3.6" height="14" rx="1"/></svg>
+        <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>
+      </button>
+      <button id="simSpeed" class="sim-chip" type="button" data-i18n-aria="simSpeed" aria-label="السرعة">×1</button>
+      <button id="simReseed" class="sim-chip sim-chip-ico" type="button" data-i18n-aria="simReseed" aria-label="مسارات جديدة">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.9 3"/><path d="M20 20v-4h-4"/></svg>
+      </button>
+      <span class="sim-sep" aria-hidden="true"></span>
+      <span class="sim-stat"><span data-i18n="simActiveShort">انتقالات نشطة</span> <b id="simActiveN">0</b></span>
+      <span class="sim-stat hide-sm"><span data-i18n="simReachedShort">دول وصلتها</span> <b id="simReachedN">0</b></span>
+    </div>
+
+    <div class="country-card" id="countryCard" hidden></div>
+    <div class="map-tooltip" id="mapTooltip" hidden></div>
+  </section>
+
+  <div class="workspace">
+    <aside class="panel sidebar" aria-label="قائمة الفيروسات">
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="searchInput" type="search" data-i18n-ph="searchPlaceholder" placeholder="ابحث عن فيروس أو مرض…" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="sev-filter" id="sevFilter" role="group" data-i18n-aria="filterLabel"></div>
+      <div class="virus-list" id="virusList"></div>
+    </aside>
+
+    <section class="panel detail" id="detailPanel" aria-live="polite"></section>
+  </div>
+
+  <footer class="footer">
+    <span data-i18n="footerDisclaimer">محتوى توعوي تعليمي — ليس بديلاً عن المصادر الرسمية أو الاستشارة الطبية.</span>
+    <span class="footer-src">
+      <a href="https://www.who.int/" target="_blank" rel="noopener">WHO</a> ·
+      <a href="https://www.ecdc.europa.eu/" target="_blank" rel="noopener">ECDC</a> ·
+      <a href="https://www.paho.org/en" target="_blank" rel="noopener">PAHO</a> ·
+      <a href="https://www.emro.who.int/" target="_blank" rel="noopener">WHO EMRO</a>
+    </span>
+  </footer>
+</main>
+
+<div class="modal" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoTitle" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-panel">
+    <button class="icon-btn modal-close" type="button" data-close-modal data-i18n-aria="close" aria-label="إغلاق">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <h2 id="infoTitle" data-i18n="aboutTitle">عن التطبيق والمنهجية</h2>
+    <div class="modal-body" id="infoBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data/world.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/data.js"></script>
+<script src="js/map.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
