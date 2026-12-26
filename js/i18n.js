@@ -108,7 +108,7 @@ window.I18N = {
     aboutMeta: 'الإصدار 1.1.2 · آخر مراجعة للمحتوى: ديسمبر 2026 · يعمل دون اتصال بعد أول زيارة',
 
     footerDisclaimer: 'محتوى توعوي تعليمي — ليس بديلاً عن المصادر الرسمية أو الاستشارة الطبية.',
-    footerCredit: 'جميع الحقوق محفوظة · هندسة: حاج اسماعيل ب · مهندس دول في البيولوجيا الحيوية · تجنينت 2026',
+    rightsCredit: '© 2026 جميع الحقوق محفوظة · هندسة: حاج اسماعيل ب، مهندس دولة في البيولوجيا الحيوية، تجنينت',
 
     sev: { 1: 'منخفض', 2: 'متوسط', 3: 'مرتفع', 4: 'حرج' },
     status: { outbreak: 'بؤرة نشطة', endemic: 'متوطن', active: 'نشاط متزايد', sporadic: 'حالات متفرقة', none: 'لا بيانات' },
@@ -283,7 +283,7 @@ window.I18N = {
     aboutMeta: 'Version 1.1.2 · Contenu relu : décembre 2026 · Fonctionne hors ligne après la première visite',
 
     footerDisclaimer: 'Contenu éducatif de sensibilisation — ne remplace ni les sources officielles ni un avis médical.',
-    footerCredit: 'Tous droits réservés · Conception : Hadj Ismail B., ingénieur d’État en biologie · تجنينت 2026',
+    rightsCredit: '© 2026 Tous droits réservés · Conception : Hadj Ismaïl B., Ingénieur d’État en biologie, Tidjenint',
 
     sev: { 1: 'Faible', 2: 'Modéré', 3: 'Élevé', 4: 'Critique' },
     status: { outbreak: 'Foyer actif', endemic: 'Endémique', active: 'Activité accrue', sporadic: 'Cas sporadiques', none: 'Aucune donnée' },

@@ -1012,7 +1012,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, canvas:focus-visible
 }
 .footer-src a { color: var(--muted); text-decoration: none; border-bottom: 1px dotted rgba(147, 167, 201, .4); }
 .footer-src a:hover { color: var(--accent); }
-.footer-credit { flex-basis: 100%; color: var(--muted); }
+.footer-rights { flex-basis: 100%; color: var(--muted); }
 
 /* ---------- modal ---------- */
 

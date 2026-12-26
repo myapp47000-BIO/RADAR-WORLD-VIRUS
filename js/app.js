@@ -856,7 +856,8 @@
       h += '<li><a href="' + esc(l.u) + '" target="_blank" rel="noopener noreferrer"><span>' + esc(l.t) + '</span><i dir="ltr">' + esc(host) + '</i></a></li>';
     });
     h += '</ul><p class="m-meta">' + esc(t('aboutMeta')) + '</p>' +
-      '<p class="m-meta m-meta-sync' + (live ? ' is-on' : '') + '"><i class="sync-dot"></i>' + esc(syncLabel()) + '</p>';
+      '<p class="m-meta m-meta-sync' + (live ? ' is-on' : '') + '"><i class="sync-dot"></i>' + esc(syncLabel()) + '</p>' +
+      '<p class="m-meta">' + esc(t('rightsCredit')) + '</p>';
     $('infoBody').innerHTML = h;
   }
 
