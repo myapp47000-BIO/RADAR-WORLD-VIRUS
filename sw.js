@@ -1,5 +1,5 @@
 /* Offline-first service worker: precaches the app shell and serves cache-first. */
-var VERSION = 'vr-v1.1.1';
+var VERSION = 'vr-v1.1.2';
 var ASSETS = [
   './',
   'index.html',
